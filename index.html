@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ForgeGrid 3D — Level Progression & Direct Bluesky Post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Notification Toast -->
+  <div id="toastBox" class="toast-box hidden">
+    <span id="toastMsg">Ready</span>
+  </div>
+
+  <!-- DIRECT FEEDBACK MODAL -->
+  <div id="feedbackModal" class="modal-backdrop hidden">
+    <div class="modal-card card-3d">
+      <div class="modal-head">
+        <h3>Send Direct Feedback</h3>
+        <button type="button" id="closeFeedbackBtn" class="close-x">✕</button>
+      </div>
+      <p class="desc">
+        Bug report, feature idea, ya rating bhejein. Seedha developer (@droidforge.bsky.social) tak pahunchega:
+      </p>
+
+      <div class="rating-row" id="ratingRow">
+        <button type="button" class="rate-btn active" data-rate="5">5 ★</button>
+        <button type="button" class="rate-btn" data-rate="4">4 ★</button>
+        <button type="button" class="rate-btn" data-rate="3">3 ★</button>
+        <button type="button" class="rate-btn" data-rate="2">2 ★</button>
+        <button type="button" class="rate-btn" data-rate="1">1 ★</button>
+      </div>
+
+      <div class="input-group">
+        <select id="fbTopicSelect" class="clean-select">
+          <option value="Feature Idea">Topic: New Feature Idea</option>
+          <option value="Bug Report">Topic: Bug / Glitch Report</option>
+          <option value="Level Design">Topic: Level & Difficulty</option>
+          <option value="UI/UX">Topic: Design & Experience</option>
+        </select>
+
+        <textarea id="fbMessageInput" rows="3" placeholder="Write your feedback here..."></textarea>
+
+        <button type="button" id="submitFbBskyBtn" class="btn-3d btn-bsky">
+          Post Feedback on Bluesky App
+        </button>
+
+        <button type="button" id="saveFbLocalBtn" class="btn-3d btn-ghost btn-sm">
+          Save & Copy Feedback Text
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-wrapper">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-3d">FG</div>
+        <div>
+          <h1>ForgeGrid <span class="badge-3d">3D</span></h1>
+          <p class="subtitle">Level Campaign Arena</p>
+        </div>
+      </div>
+
+      <div class="stats-pill-group">
+        <div class="stat-pill" title="Streak">
+          <span class="pill-tag">STRK</span>
+          <strong id="streakCount">0</strong>
+        </div>
+        <div class="stat-pill coin-pill" title="Coins">
+          <span class="pill-tag">COIN</span>
+          <strong id="coinCount">40</strong>
+        </div>
+        <div class="stat-pill point-pill" title="Points">
+          <span class="pill-tag">PTS</span>
+          <strong id="pointCount">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- AD SLOT 1: TOP BANNER (Controlled via ads.js) -->
+    <div id="ad-slot-top" class="ad-container hidden"></div>
+
+    <!-- Level Campaign Progress Strip -->
+    <div class="level-card">
+      <div class="level-top">
+        <span class="lvl-badge">STAGE <strong id="unlockedLevelText">1</strong> / 10 UNLOCKED</span>
+        <span class="xp-label"><span id="rankTitle">Rookie Spark</span></span>
+      </div>
+      <div class="xp-bar-track">
+        <div id="xpBarFill" class="xp-bar-fill" style="width: 10%;"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: LEVEL CAMPAIGN & CATEGORY LOBBY -->
+    <section id="startScreen" class="card-3d screen active">
+      <div class="section-head-row">
+        <span class="panel-label">1. Select Level Stage</span>
+        <span class="mini-hint">4/4 Clear = Next Level + Coins</span>
+      </div>
+
+      <!-- Horizontal / Grid Level Selector (Locked vs Unlocked + Coin Unlock) -->
+      <div id="levelGrid" class="level-grid">
+        <!-- Injected dynamically via app.js -->
+      </div>
+
+      <!-- Coin Unlock Banner (Shown when user selects a Locked Next Level) -->
+      <div id="coinUnlockBox" class="unlock-box hidden">
+        <div class="unlock-info">
+          <strong id="unlockTitle">Level 2 Locked</strong>
+          <small id="unlockSub">Clear Level 1 (4/4) OR spend Coins to unlock instantly</small>
+        </div>
+        <button type="button" id="unlockWithCoinsBtn" class="btn-3d btn-amber btn-sm">
+          Unlock for 50 Coins
+        </button>
+      </div>
+
+      <div class="section-head-row" style="margin-top: 12px;">
+        <span class="panel-label">2. Select Topic</span>
+      </div>
+
+      <div class="category-selector">
+        <button type="button" class="cat-choice active" data-cat="MIX">
+          <span class="cat-code">ALL</span>
+          <div><strong>Mix Blitz</strong><small>Tech, Anime & Film</small></div>
+        </button>
+        <button type="button" class="cat-choice" data-cat="TECH">
+          <span class="cat-code">DEV</span>
+          <div><strong>Tech & Code</strong><small>Systems & Web</small></div>
+        </button>
+        <button type="button" class="cat-choice" data-cat="ANIME">
+          <span class="cat-code">ANI</span>
+          <div><strong>Anime</strong><small>Series & Lore</small></div>
+        </button>
+        <button type="button" class="cat-choice" data-cat="MOVIE">
+          <span class="cat-code">MOV</span>
+          <div><strong>Cinema</strong><small>Sci-Fi & Classics</small></div>
+        </button>
+      </div>
+
+      <button type="button" id="startBtn" class="btn-3d btn-primary">
+        Play Level 1 (+30 Coins Reward)
+      </button>
+
+      <!-- Bottom Utility Bar -->
+      <div class="lobby-footer-3">
+        <button type="button" id="postStatsBskyBtn" class="btn-3d btn-bsky btn-sm">
+          Post on Bluesky
+        </button>
+        <button type="button" id="openFeedbackBtn" class="btn-3d btn-ghost btn-sm">
+          Feedback
+        </button>
+        <button type="button" id="lobbyResetBtn" class="btn-3d btn-danger btn-sm">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+    <section id="gameScreen" class="card-3d screen hidden">
+      <div class="game-meta">
+        <div class="round-dots" id="roundDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <div class="meta-right">
+          <button type="button" id="midRestartBtn" class="mini-icon-btn">Restart</button>
+          <div class="timer-3d" id="timerBox"><span id="timeLeft">15</span>s</div>
+        </div>
+      </div>
+
+      <div class="category-row">
+        <span id="qCategory" class="cat-badge">LEVEL 1 • TECH</span>
+        <span id="qNumber" class="q-step">QUESTION 1 OF 4</span>
+      </div>
+
+      <div class="question-stage">
+        <h3 id="questionText">Loading question...</h3>
+      </div>
+
+      <div id="optionsContainer" class="options-grid"></div>
+
+      <div class="game-actions-3">
+        <button type="button" id="renewBtn" class="btn-3d btn-cyan btn-sm">
+          Renew (15c)
+        </button>
+        <button type="button" id="hintBtn" class="btn-3d btn-amber btn-sm">
+          50/50 (10c)
+        </button>
+        <button type="button" id="skipBtn" class="btn-3d btn-ghost btn-sm">
+          Skip
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT & LEVEL UNLOCK SUMMARY -->
+    <section id="resultScreen" class="card-3d screen hidden">
+      <div class="result-header">
+        <span class="result-pill-tag" id="resultBadgeTag">LEVEL 1 RESULT</span>
+        <h2 id="resultTitle">Level Cleared!</h2>
+        <p id="resultSub" class="desc">Next level unlocked + Coins added.</p>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-head">
+          <span>STAGE <strong id="resLevel">1</strong> TELEMETRY</span>
+          <span>STREAK <strong id="resStreak">0</strong></span>
+        </div>
+
+        <div id="telemetryBars" class="telemetry-bars"></div>
+
+        <div class="telemetry-metrics">
+          <div class="metric-box">
+            <small>ACCURACY</small>
+            <strong id="metricAccuracy">0%</strong>
+          </div>
+          <div class="metric-box">
+            <small>AVG SPEED</small>
+            <strong id="metricSpeed">0.0s</strong>
+          </div>
+          <div class="metric-box">
+            <small>REWARD</small>
+            <strong id="metricReward">+0 PTS</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- AD SLOT 2: RESULT SCREEN BANNER (Controlled via ads.js) -->
+      <div id="ad-slot-result" class="ad-container hidden"></div>
+
+      <!-- Direct Post on Bluesky App -->
+      <div class="share-btn-row">
+        <button type="button" id="bskyShareBtn" class="btn-3d btn-bsky">
+          Post Score on Bluesky App
+        </button>
+        <button type="button" id="copyScoreBtn" class="btn-3d btn-ghost">
+          Copy
+        </button>
+      </div>
+
+      <div class="reset-controls">
+        <button type="button" id="nextLevelOrRetryBtn" class="btn-3d btn-primary">
+          Play Level 2
+        </button>
+        <div class="dual-controls">
+          <button type="button" id="backLobbyBtn" class="btn-3d btn-ghost btn-sm">
+            Level Map
+          </button>
+          <button type="button" id="resultFeedbackBtn" class="btn-3d btn-ghost btn-sm">
+            Feedback
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>Droid Forge</strong> • Sequential Level System • Direct Bluesky Post
+    </footer>
+  </main>
+
+  <!-- Dedicated Ad Script File (Load before app.js) -->
+  <script src="ads.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
